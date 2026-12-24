@@ -1,0 +1,12 @@
+# Datasets
+*.csv
+*.csv.gz
+data/
+
+# Jupyter & Python caches
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
