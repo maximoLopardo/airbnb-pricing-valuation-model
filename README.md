@@ -91,3 +91,24 @@ airbnb-pricing-valuation-model/
 │   └── pricing_drivers_and_errors.png
 └── notebooks/
     └── 01_barcelona_airbnb_pricing_pipeline.ipynb
+
+---
+
+## 6. How to Run
+
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone [https://github.com/maximoLopardo/airbnb-pricing-valuation-model.git](https://github.com/maximoLopardo/airbnb-pricing-valuation-model.git)
+   cd airbnb-pricing-valuation-model
+   pip install -r requirements.txt
+   ```
+2. Download the Barcelona `listings.csv` dataset from [Inside Airbnb](https://insideairbnb.com/get-the-data/) (September 2025 snapshot) and place it in a local `data/` directory.
+3. Update the dataset path at the top of `notebooks/01_barcelona_airbnb_pricing_pipeline.ipynb` and run all cells sequentially.
+
+---
+
+## 7. Future Improvements
+
+- **Duan's Smearing / Log Back-Transformation Bias Correction:** Since $E[Y|X] = \exp(\hat{y}_{\log}) \cdot E[\exp(\varepsilon)]$, directly applying `np.exp()` to log-scale predictions systematically underestimates mean EUR prices (visible in the `-€8.65` overall mean bias); incorporating a smearing estimator or training a Gamma/Tweedie objective would calibrate expected revenue predictions.
+- **Spatial Feature Engineering:** Engineer distance-to-landmark features (e.g., Sagrada Família, Plaça Catalunya, beachfront) from `latitude` and `longitude` to capture intra-neighborhood price heterogeneity (such as in *Dreta de l'Eixample*).
+- **Nested Cross-Validation & Quantile Regression:** Estimate prediction intervals (10th–90th percentiles) to give hosts dynamic pricing bands rather than point estimates.
